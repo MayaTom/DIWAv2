@@ -1,0 +1,303 @@
+
+@use "sass:color";
+@use "variables" as v;
+
+@mixin focus-ring($ring-color) {
+  outline: 2px solid $ring-color;
+  outline-offset: 2px;
+}
+
+@mixin card-hover($tone) {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 24px color.scale($tone, $alpha: -50%);
+  }
+}
+
+@mixin parallax-section($image-url) {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.65)), url($image-url);
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+body {
+  font-family: v.$font-family-sans-serif;
+  background: linear-gradient(180deg, color.scale(v.$top-white, $lightness: -1%) 0%, v.$top-white 100%);
+  color: v.$top-black;
+
+}
+
+/* Demo de estructura de control con @for */
+@for $i from 1 through 3 {
+  .space-y-#{$i} {
+    margin-top: 0.5rem * $i;
+    margin-bottom: 0.5rem * $i;
+  }
+}
+
+.custom-navbar {
+  background-color: v.$top-black;
+  border-bottom: 3px solid v.$top-red;
+}
+
+.custom-navbar .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.custom-navbar .navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.custom-navbar .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.custom-navbar .navbar-brand {
+  color: v.$top-white;
+  font-weight: 700;
+}
+
+.custom-navbar .navbar-brand:hover {
+  color: color.scale(v.$top-red, $lightness: 8%);
+}
+
+.custom-navbar .nav-link {
+  color: v.$top-white;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.custom-navbar .nav-link:hover {
+  color: color.scale(v.$top-yellow, $lightness: 10%);
+  transform: translateY(-1px);
+}
+
+.custom-navbar .nav-link:focus-visible {
+  @include focus-ring(v.$top-yellow);
+}
+
+.custom-navbar .nav-link.active {
+  color: v.$top-white;
+  border-bottom: 2px solid v.$top-red;
+}
+
+#topCarousel img {
+  height: clamp(240px, 40vw, 420px);
+  object-fit: cover;
+}
+
+.album-card {
+  background-color: v.$top-black;
+  border: 1px solid v.$top-red;
+  color: v.$top-white;
+  @include card-hover(v.$top-red);
+}
+
+.album-card .card-img-top {
+  height: clamp(260px, 30vw, 360px);
+  object-fit: cover;
+  object-position: center;
+}
+
+.album-card .card-title {
+  font-weight: 700;
+}
+
+.album-card .accordion-button {
+  background-color: transparent;
+  color: v.$top-yellow;
+}
+
+.album-card .accordion-button:not(.collapsed) {
+  background-color: color.scale(v.$top-red, $lightness: -12%);
+  color: v.$top-white;
+}
+
+.album-card .accordion-button:focus-visible {
+  @include focus-ring(v.$top-yellow);
+}
+
+.album-card--blurryface {
+  background: linear-gradient(160deg, #000000 0%, #1b1b1b 100%);
+}
+
+.album-card--blurryface .card-title {
+  color: #f5f5f5;
+}
+
+.album-card--trench {
+  border-color: #f1c40f;
+  background: linear-gradient(160deg, #221b08 0%, #3a2f10 100%);
+}
+
+.album-card--trench .card-title {
+  color: #f1c40f;
+}
+
+.album-card--scaled {
+  border-color: #ff4fa3;
+  background: linear-gradient(145deg, rgba(255, 79, 163, 0.35) 0%, rgba(79, 139, 255, 0.35) 100%), #11111a;
+}
+
+.album-card--scaled .card-title {
+  color: #ff79bc;
+}
+
+.album-card--clancy {
+  border-color: #d62828;
+  background: linear-gradient(145deg, rgba(214, 40, 40, 0.38) 0%, rgba(241, 196, 15, 0.28) 100%), #1a0b0b;
+}
+
+.album-card--clancy .card-title {
+  color: #ffd447;
+}
+
+.album-card--vessel {
+  border-color: #8e8e93;
+  background: linear-gradient(160deg, #28292d 0%, #3b3e45 100%);
+}
+
+.album-card--vessel .card-title {
+  color: #c7c7cc;
+}
+
+.album-card--breach {
+  border-color: #8b0000;
+  background: linear-gradient(150deg, #220000 0%, #5a0505 45%, #080808 100%);
+}
+
+.album-card--breach .card-title {
+  color: #ff4c4c;
+}
+
+/* ===== secundaria.html ===== */
+.bio-hero h1 {
+  font-weight: 700;
+  color: v.$top-red;
+}
+
+.parallax-band {
+  @include parallax-section("imagen/logo-top.png");
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  margin: 2rem 0;
+}
+
+.parallax-overlay {
+  width: min(90%, 760px);
+  background: rgba(0, 0, 0, 0.7);
+  color: v.$top-white;
+  padding: 2rem;
+  text-align: center;
+  border: 1px solid color.scale(v.$top-red, $alpha: -45%);
+  animation: parallax-float 3s ease-in-out infinite;
+}
+
+.bio-card {
+  background: #0e0e0e;
+  color: v.$top-white;
+  border: 1px solid color.scale(v.$top-red, $alpha: -30%);
+  border-radius: 0.8rem;
+  padding: 1.2rem;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: bio-card-enter 0.6s ease forwards;
+}
+
+.bio-card:hover {
+  transform: translateY(-4px);
+  transition: transform 0.25s ease;
+}
+
+/* Evita repeticion de selectores para el stagger de tarjetas bio */
+@for $i from 1 through 6 {
+  .row .col-lg-6:nth-child(#{$i}) .bio-card {
+    animation-delay: 0.05s + (($i - 1) * 0.1s);
+  }
+}
+
+/* ===== multimedia.html ===== */
+.multimedia-hero h1 {
+  font-weight: 700;
+  color: v.$top-red;
+}
+
+.media-card,
+.media-tip {
+  background: #0e0e0e;
+  color: v.$top-white;
+  border: 1px solid color.scale(v.$top-red, $alpha: -30%);
+  border-radius: 0.8rem;
+  padding: 1.2rem;
+}
+
+.media-card video,
+.media-card audio {
+  border: 1px solid color.scale(v.$top-red, $alpha: -40%);
+}
+
+.media-card summary {
+  cursor: pointer;
+  color: v.$top-yellow;
+  font-weight: 600;
+}
+
+.video-transcript {
+  border-top: 1px solid color.scale(v.$top-red, $alpha: -45%);
+  padding-top: 0.6rem;
+}
+
+.video-transcript p {
+  line-height: 1.35;
+}
+
+.media-tip code {
+  display: inline-block;
+  background: #121212;
+  color: v.$top-yellow;
+  border: 1px solid #2d2d2d;
+  padding: 0.25rem 0.4rem;
+  border-radius: 0.35rem;
+}
+
+footer {
+  background-color: v.$top-black;
+  color: v.$top-white;
+  border-top: 2px solid v.$top-red;
+}
+
+@keyframes bio-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes parallax-float {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .parallax-band {
+    background-attachment: scroll;
+  }
+}
